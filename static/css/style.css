@@ -1,0 +1,149 @@
+/* ── Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --sidebar-width: 240px;
+  --sidebar-bg: #0f172a;
+  --topbar-height: 60px;
+  --primary: #2563eb;
+}
+
+/* ── Reset / Base ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--sidebar-bg);
+  padding: 0;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  padding: 1.25rem 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  letter-spacing: .5px;
+}
+
+.sidebar-nav {
+  padding: 1rem 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: .65rem 1.5rem;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 500;
+  transition: all .15s;
+  border-left: 3px solid transparent;
+}
+.sidebar-link:hover {
+  color: #fff;
+  background: rgba(255,255,255,.06);
+}
+.sidebar-link.active {
+  color: #fff;
+  background: rgba(37,99,235,.25);
+  border-left-color: var(--primary);
+}
+.sidebar-link i { font-size: 1.1rem; }
+
+.sidebar-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: .85rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Main Content ──────────────────────────────────────────────────────── */
+.main-content {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: var(--topbar-height);
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky; top: 0;
+  z-index: 100;
+}
+
+.content-area {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+/* ── KPI Cards ─────────────────────────────────────────────────────────── */
+.kpi-card { transition: transform .15s; }
+.kpi-card:hover { transform: translateY(-2px); }
+
+.kpi-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.kpi-value { font-size: 1.75rem; font-weight: 700; line-height: 1; }
+.kpi-label { font-size: .78rem; color: #64748b; margin-top: 2px; }
+
+/* ── Risk Circle ───────────────────────────────────────────────────────── */
+.risk-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto;
+  font-size: 1.6rem; font-weight: 800;
+  border: 5px solid currentColor;
+}
+.risk-high   { color: #dc2626; border-color: #dc2626; background: #fef2f2; }
+.risk-medium { color: #d97706; border-color: #f59e0b; background: #fffbeb; }
+.risk-low    { color: #16a34a; border-color: #22c55e; background: #f0fdf4; }
+
+/* ── Login Page ────────────────────────────────────────────────────────── */
+.login-page { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); }
+.login-card { width: 100%; max-width: 420px; border-radius: 16px; overflow: hidden; }
+
+/* ── Tables ────────────────────────────────────────────────────────────── */
+.table th { font-size: .78rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: .04em; color: #64748b; }
+.table td { font-size: .875rem; }
+
+/* ── Charts placeholder ────────────────────────────────────────────────── */
+.js-plotly-plot .plotly { border-radius: 8px; }
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .main-content { margin-left: 0; }
+}
