@@ -1,3 +1,5 @@
+from urllib.parse import urljoin, urlparse
+
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 
@@ -27,6 +29,12 @@ def login():
         if user and user.check_password(password):
             login_user(user, remember=remember)
             next_page = request.args.get("next")
+            if next_page:
+                # Reject external redirects (open-redirect guard)
+                ref = urlparse(request.host_url)
+                test = urlparse(urljoin(request.host_url, next_page))
+                if test.scheme not in ("http", "https") or ref.netloc != test.netloc:
+                    next_page = None
             return redirect(next_page or url_for("dashboard.index"))
 
         flash("Invalid username or password. Please try again.", "danger")

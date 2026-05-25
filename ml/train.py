@@ -66,6 +66,7 @@ def train_and_save(
     model = RandomForestClassifier(
         n_estimators=n_estimators,
         random_state=random_state,
+        class_weight="balanced",
         n_jobs=-1,
     )
     model.fit(X_train, y_train)
@@ -81,6 +82,6 @@ if __name__ == "__main__":
 
     csv = sys.argv[1] if len(sys.argv) > 1 else Config.DATA_PATH
     out = sys.argv[2] if len(sys.argv) > 2 else Config.MODEL_PATH
-    print(f"Training on {csv} → {out}")
+    print(f"Training on {csv} -> {out}")
     train_and_save(csv, out)
     print("Done.")

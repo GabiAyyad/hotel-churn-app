@@ -8,11 +8,16 @@ from database.models import Prediction, db
 
 predict_bp = Blueprint("predict", __name__)
 
+_predictor_instance = None
+
 
 def _get_predictor():
-    """Lazy-load the ChurnPredictor (avoids importing at startup before model exists)."""
-    from ml.predictor import ChurnPredictor
-    return ChurnPredictor(Config.MODEL_PATH)
+    """Lazy-load and cache the ChurnPredictor — loads the model from disk only once."""
+    global _predictor_instance
+    if _predictor_instance is None:
+        from ml.predictor import ChurnPredictor
+        _predictor_instance = ChurnPredictor(Config.MODEL_PATH)
+    return _predictor_instance
 
 
 @predict_bp.route("/", methods=["GET"])
@@ -68,10 +73,8 @@ def api_predict():
 @predict_bp.route("/history")
 @login_required
 def history():
-    predictions = (
-        Prediction.query
-        .order_by(Prediction.created_at.desc())
-        .limit(200)
-        .all()
-    )
+    query = Prediction.query
+    if current_user.role != "admin":
+        query = query.filter_by(user_id=current_user.id)
+    predictions = query.order_by(Prediction.created_at.desc()).limit(200).all()
     return render_template("history.html", predictions=predictions)

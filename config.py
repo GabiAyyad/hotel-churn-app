@@ -4,7 +4,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
 class Config:
-    SECRET_KEY = os.environ.get("SECRET_KEY", "hotel-churn-2024-secret-key")
+    SECRET_KEY = os.environ.get("SECRET_KEY", "change-me-in-production-use-SECRET_KEY-env-var")
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         "DATABASE_URL",
         f"sqlite:///{os.path.join(BASE_DIR, 'hotel_churn.db')}",
